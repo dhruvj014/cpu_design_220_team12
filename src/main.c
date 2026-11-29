@@ -1,4 +1,4 @@
-/* main.c - Command line, run loop and program images of the SJ16 simulator. Owner: Dhruv
+/* Command line, run loop and program images of the SJ16 simulator.
 
    ./cpu pow        assemble pow.inc and run it with a full trace
    ./cpu fact       print C source, compile it, print the assembly, assemble and run it
@@ -13,29 +13,18 @@
 #include "util.h"
 #include "cpu_layout.h"
 
-/* ---------- program images ----------
-   Each program is a string made of the lines of a .inc file. A pointer of 0 means "not ready yet".
-   When an owner pushes the .inc file, they replace the "= 0;" line with the #include form shown in the comment. */
-
-/* Tanisha: replace the next line with
-       static const char *POW_ASM =
-       #include "pow.inc"
-       ;                                                                    */
+/* Program source is embedded as adjacent C string literals. */
 static const char *POW_ASM =
 #include "pow.inc"
 ;
 
-/* Mokshit: replace the next line with
-       static const char *FACT_C =
-       #include "fact_c.inc"
-       ;                                                                    */
-static const char *FACT_C = 0;
+static const char *FACT_C =
+#include "fact_c.inc"
+;
 
-/* Mokshit: replace the next line with
-       static const char *FACT_ASM =
-       #include "fact.inc"
-       ;                                                                    */
-static const char *FACT_ASM = 0;
+static const char *FACT_ASM =
+#include "fact.inc"
+;
 
 #define FACT_TAG "FACT 8! "      /* 8-character tag for the compiled program */
 
@@ -88,19 +77,10 @@ static int assemble_text(const char *text, Memory *m, const char *what)
     return 0;
 }
 
-/* Prints a "not ready yet" message for a program whose .inc file has not been added. */
-static int not_ready(const char *command)
-{
-    printf("%s: not ready yet\n", command);
-    return 1;
-}
-
 /* ./cpu pow: 8^2 in SJ16 assembly; the result is at 0x34. */
 static int cmd_pow(void)
 {
     Memory m;
-    if (POW_ASM == 0)
-        return not_ready("pow");
     if (assemble_text(POW_ASM, &m, "pow") != 0)
         return 1;
     return run_program(&m, 0x34);
@@ -110,8 +90,6 @@ static int cmd_pow(void)
 static int cmd_fact_hand(void)
 {
     Memory m;
-    if (FACT_ASM == 0)
-        return not_ready("fact-hand");
     if (assemble_text(FACT_ASM, &m, "fact-hand") != 0)
         return 1;
     return run_program(&m, 0x36);
@@ -133,8 +111,6 @@ static int cmd_fact(void)
 {
     Memory m;
     char asm_text[ASM_CAP];
-    if (FACT_C == 0)
-        return not_ready("fact");
     printf("---- C source ----\n%s\n", FACT_C);
     if (compile_fact(asm_text) != 0)
         return 1;
@@ -150,8 +126,6 @@ static int cmd_check(void)
     Memory compiled, hand;
     char asm_text[ASM_CAP];
     int i;
-    if (FACT_C == 0 || FACT_ASM == 0)
-        return not_ready("check");
     if (compile_fact(asm_text) != 0 || assemble_text(asm_text, &compiled, "compiled fact") != 0)
         return 1;
     if (assemble_text(FACT_ASM, &hand, "fact-hand") != 0)
