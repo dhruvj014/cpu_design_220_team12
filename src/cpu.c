@@ -20,7 +20,7 @@ typedef struct {
 
 /* ---------- layout ---------- */
 
-/* Returns 1 if the layout follows the six rules in SPEC section 3, else 0. */
+/* Returns 1 if the layout follows the six layout rules (even bounds, ordering, entry, heap), else 0. */
 int layout_valid(const Layout *l)
 {
     u16 v[11];
@@ -97,7 +97,7 @@ static const char *check_target(const Layout *l, unsigned long target, const cha
     return 0;
 }
 
-/* Checks a new stack pointer value, in the order of SPEC section 4. Returns 0 if ok. */
+/* Checks a new stack pointer value, in order: odd, underflow, heap, overflow. Returns 0 if ok. */
 static const char *check_sp(const Cpu *c, const Memory *m, unsigned long sp)
 {
     const Layout *l = c->layout;
@@ -132,7 +132,7 @@ static const char *check_store(const Cpu *c, const Memory *m, unsigned long addr
     return 0;
 }
 
-/* Returns the bits that must be 0 for this opcode (SPEC section 4, "Reserved bits"). */
+/* Returns the bits that must be 0 for this opcode. */
 static u16 reserved_mask(unsigned op)
 {
     switch (op) {

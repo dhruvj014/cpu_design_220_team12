@@ -1,4 +1,4 @@
-/* Computes 8! to verify the simulated CPU's result. */
+/* fact.c - Computes 8! to verify the simulated CPU's result. Owner: Mokshit */
 #include <stdio.h>
 
 /* Computes 8! by multiplying the numbers from 2 through 8. */

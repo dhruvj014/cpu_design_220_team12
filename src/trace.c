@@ -1,5 +1,5 @@
 /* trace.c - Prints one snapshot: the step, registers, flags and memory 0x00 to TRACE_END - 1
-   in binary and ASCII (format: SPEC section 10). Reads state only; never changes it. Owner: Tanisha */
+   in binary and ASCII. Reads state only; never changes it. Owner: Tanisha */
 #include <stdio.h>
 #include "trace.h"
 #include "disasm.h"

@@ -1,4 +1,4 @@
-/* Translates a small unsigned-short C function into SJ16 assembly. */
+/* compiler.c - Translates a small unsigned-short C function into SJ16 assembly. Owner: Mokshit */
 #include "compiler.h"
 #include "util.h"
 
@@ -50,6 +50,7 @@ static int fail(Parser *parser, int line)
     return 0;
 }
 
+/* Returns the keyword token of name, -1 for an unsupported C keyword, else TOKEN_NAME. */
 static int keyword(const char *name)
 {
     static const char *const unsupported[] = {
@@ -71,6 +72,7 @@ static int keyword(const char *name)
     return TOKEN_NAME;
 }
 
+/* Reads the next token from the source and counts lines. */
 static void next_token(Parser *parser)
 {
     const char *source = parser->next;
@@ -131,6 +133,7 @@ static void next_token(Parser *parser)
     parser->next = source;
 }
 
+/* Accepts the current token if it has this kind and moves on; otherwise records an error. */
 static int consume(Parser *parser, int kind)
 {
     if (parser->error != 0)
@@ -141,6 +144,7 @@ static int consume(Parser *parser, int kind)
     return parser->error == 0;
 }
 
+/* Returns the index of the variable called name, or -1. */
 static int find_variable(const Parser *parser, const char *name)
 {
     int i;
@@ -150,6 +154,7 @@ static int find_variable(const Parser *parser, const char *name)
     return -1;
 }
 
+/* Parses the name of a declared variable and gives its index. */
 static int parse_variable(Parser *parser, int *index)
 {
     if (parser->error != 0)
@@ -162,6 +167,7 @@ static int parse_variable(Parser *parser, int *index)
     return consume(parser, TOKEN_NAME);
 }
 
+/* Parses one declared name with an optional initial value. */
 static int parse_item(Parser *parser)
 {
     Variable *variable;
@@ -189,6 +195,7 @@ static int parse_item(Parser *parser)
     return 1;
 }
 
+/* Parses: unsigned short item {, item}; */
 static int parse_declaration(Parser *parser)
 {
     if (!consume(parser, TOKEN_UNSIGNED) || !consume(parser, TOKEN_SHORT) || !parse_item(parser))
@@ -199,6 +206,7 @@ static int parse_declaration(Parser *parser)
     return consume(parser, ';');
 }
 
+/* Parses the loop body: d = x op y; where op is + - or *. */
 static int parse_body(Parser *parser)
 {
     Loop *loop = &parser->loop;
@@ -212,6 +220,7 @@ static int parse_body(Parser *parser)
     return consume(parser, loop->operation) && parse_variable(parser, &loop->right) && consume(parser, ';');
 }
 
+/* Parses: for (i = number; a <= b; w++) body */
 static int parse_for(Parser *parser)
 {
     Loop *loop = &parser->loop;
@@ -234,12 +243,14 @@ static int parse_for(Parser *parser)
            consume(parser, ')') && parse_body(parser);
 }
 
+/* Parses: return name; */
 static int parse_return(Parser *parser)
 {
     parser->return_line = parser->token.line;
     return consume(parser, TOKEN_RETURN) && parse_variable(parser, &parser->result) && consume(parser, ';');
 }
 
+/* Parses the whole function: header, declarations, for loop, return. */
 static int parse_program(Parser *parser)
 {
     next_token(parser);
@@ -267,12 +278,14 @@ static void append_char(Writer *writer, char ch)
     writer->text[writer->length] = '\0';
 }
 
+/* Appends a string to the output buffer. */
 static void append_text(Writer *writer, const char *text)
 {
     while (*text != '\0' && writer->error == 0)
         append_char(writer, *text++);
 }
 
+/* Appends an unsigned number in decimal. */
 static void append_number(Writer *writer, unsigned value)
 {
     unsigned divisor = 10000;
@@ -285,6 +298,7 @@ static void append_number(Writer *writer, unsigned value)
     } while (divisor != 0);
 }
 
+/* Appends one line that uses a variable's address, for example [R0+0x32]. */
 static void emit_memory(Writer *writer, const char *prefix, int variable)
 {
     const char *hex = "0123456789ABCDEF";
@@ -342,6 +356,7 @@ static void emit_program(const Parser *parser, const char *tag, Writer *writer)
     append_text(writer, "\"\n");
 }
 
+/* Compiles the C subset to SJ16 assembly. Returns 0, or the failing line number. */
 int compile(const char *c_source, const char *tag, char *asm_out, int capacity)
 {
     Parser parser;

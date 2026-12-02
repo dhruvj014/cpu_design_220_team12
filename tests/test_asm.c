@@ -13,7 +13,7 @@ static const char *POW_ASM =
 #include "pow.inc"
 ;
 
-/* The fact listing from SPEC section 9, written as the compiler's output format (SPEC section 8). */
+/* The fact listing, written in the compiler's output format. */
 static const char *FACT_LISTING =
     "        .org 0x00\n"
     "        LDI  R1, 2\n"
@@ -41,7 +41,7 @@ static const char *FACT_LISTING =
     "        .org 0x38\n"
     "        .ascii \"FACT 8! \"\n";
 
-/* Golden words from SPEC section 9. */
+/* Expected machine words of the pow and fact programs. */
 static const u16 POW_WORDS[11] = {
     0x2230, 0x2432, 0x1601, 0x3634, 0xB080, 0xD014, 0x66C8, 0x3634, 0xA4BF, 0xC008, 0x0000
 };
@@ -152,7 +152,7 @@ static void test_errors(void)
     expect_line("  RET\n  RET R1\n",                  l, 2, "RET R1");
 }
 
-/* Extra syntax rules from SPEC section 7. */
+/* Extra assembly syntax rules. */
 static void test_syntax(void)
 {
     Memory m;
@@ -199,7 +199,7 @@ static void test_call_ret(void)
     expect(word_at(&m, 2) == 0x9000, "RET is 9000");
 }
 
-/* Source forms from SPEC section 9, with labels written as addresses. */
+/* Expected disassembly, with labels written as addresses. */
 static const char *const POW_TEXT[11] = {
     "LD R1, [R0+0x30]", "LD R2, [R0+0x32]", "LDI R3, 1", "ST R3, [R0+0x34]", "CMP R2, R0", "JZ 0x14",
     "MUL R3, R3, R1", "ST R3, [R0+0x34]", "ADDI R2, R2, -1", "JMP 0x08", "HLT"

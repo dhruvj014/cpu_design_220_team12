@@ -1,6 +1,6 @@
 /* assembler.c - Two-pass SJ16 assembler: turns source text into a memory image. Owner: Tanisha
 
-   A line is:  [label:] [instruction or directive] [; comment]      (rules: SPEC section 7)
+   A line is:  [label:] [instruction or directive] [; comment]
    Pass 1 walks every line only to give each label its address.
    Pass 2 walks the lines again, now knowing every label, and writes words and bytes into memory.
    Both passes run the same line code; only pass 2 writes memory or rejects an unknown label.
@@ -188,7 +188,7 @@ static const char *read_target(const Asm *a, const char *p, long *target)
     return p;
 }
 
-/* Reads the operands of instruction op and builds its 16-bit word in *word (formats: SPEC section 4). */
+/* Reads the operands of instruction op and builds its 16-bit word in *word. */
 static const char *encode(const Asm *a, int op, const char *p, u16 *word)
 {
     int rd = 0, rs1 = 0, rs2 = 0;

@@ -1,4 +1,4 @@
-/* disasm.c - Prints one SJ16 instruction word as assembly text (forms: SPEC section 10). Owner: Tanisha */
+/* disasm.c - Prints one SJ16 instruction word as assembly text. Owner: Tanisha */
 #include <stdio.h>
 #include "disasm.h"
 
@@ -8,7 +8,7 @@ static const char *const MNEMONIC[16] = {
     "CALL", "RET", "ADDI", "CMP", "JMP", "JZ",  "JNZ", "JC"
 };
 
-/* Bits that must be 0 for each opcode (SPEC section 4 format table). */
+/* Bits that must be 0 for each opcode. */
 static const u16 RESERVED[16] = {
     0x0FFF,                         /* HLT: bits 11-0 */
     0, 0, 0,                        /* LDI LD ST: none */

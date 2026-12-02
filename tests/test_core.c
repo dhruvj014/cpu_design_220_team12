@@ -187,10 +187,10 @@ static CpuStatus run(Cpu *c, Memory *m, StepInfo *info, int limit, int *steps)
     return st;
 }
 
-/* The pow program words from SPEC section 9. */
+/* The pow program as machine words. */
 static const u16 POW_WORDS[11] = { 0x2230, 0x2432, 0x1601, 0x3634, 0xB080, 0xD014,
                                    0x66C8, 0x3634, 0xA4BF, 0xC008, 0x0000 };
-/* The fact program words from SPEC section 9. */
+/* The fact program as machine words. */
 static const u16 FACT_WORDS[17] = { 0x1202, 0x3234, 0x2234, 0x2430, 0xB088, 0xF01C, 0x2232, 0x2434,
                                     0x6250, 0x3232, 0x2234, 0xA241, 0x3234, 0xC004, 0x2232, 0x3236, 0x0000 };
 
@@ -218,7 +218,7 @@ static void check_pow(int exponent, int want_steps, u16 want_result)
     expect(c.r[REG_SP] == 0x0100, "pow: SP back to 0x0100");
 }
 
-/* Tests the two real programs from SPEC section 9. */
+/* Tests the two real programs, pow and fact. */
 static void test_programs(void)
 {
     Memory m; Cpu c; StepInfo info; int steps;

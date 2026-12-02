@@ -1,5 +1,5 @@
-/* Hand-written SJ16 program that computes 8!.
-   Memory: n at 0x30, result at 0x32, i at 0x34, return value at 0x36. */
+/* fact.inc - Hand-written SJ16 program that computes 8!.
+   Memory: n at 0x30, result at 0x32, i at 0x34, return value at 0x36. Owner: Mokshit */
 "        .org 0x00\n"
 "        ; for (i = 2; i <= n; i++): initialize i = 2\n"
 "        LDI  R1, 2\n"

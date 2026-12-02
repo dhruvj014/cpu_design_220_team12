@@ -1,4 +1,4 @@
-/* Checks C translation, rejected input, output bounds and execution results. */
+/* test_compiler.c - Checks C translation, rejected input, output bounds and execution results. Owner: Mokshit */
 #include <stdio.h>
 #include "compiler.h"
 #include "assembler.h"
@@ -16,6 +16,7 @@ static const char *const FACT_ASM =
 static int checks = 0;
 static int failures = 0;
 
+/* Records one check and prints it if it fails. */
 static void expect(int condition, const char *name)
 {
     checks++;
@@ -25,6 +26,7 @@ static void expect(int condition, const char *name)
     }
 }
 
+/* Checks that two numbers are equal and prints both if not. */
 static void expect_value(int actual, int expected, const char *name)
 {
     checks++;
@@ -34,11 +36,13 @@ static void expect_value(int actual, int expected, const char *name)
     }
 }
 
+/* Returns the big-endian word at address. */
 static u16 word_at(const Memory *memory, int address)
 {
     return (u16)((memory->byte[address] << 8) | memory->byte[address + 1]);
 }
 
+/* Returns 1 if both memory images are identical. */
 static int same_memory(const Memory *left, const Memory *right)
 {
     int i;
@@ -77,6 +81,7 @@ static int change_source(const char *old, const char *replacement, char *out, in
     return matched;
 }
 
+/* Compiles source and assembles the result into memory. */
 static int compile_image(const char *source, Memory *memory, const char *name)
 {
     char assembly[ASM_CAP];
@@ -89,6 +94,7 @@ static int compile_image(const char *source, Memory *memory, const char *name)
     return line == 0;
 }
 
+/* Runs a program and checks its result and step count. */
 static void check_execution(Memory *memory, u16 return_address, int result,
                             int expected_steps, const char *name)
 {
@@ -110,6 +116,7 @@ static void check_execution(Memory *memory, u16 return_address, int result,
     expect_value(cpu.r[REG_SP], 0x100, "factorial leaves stack unused");
 }
 
+/* Checks that the compiled factorial matches the hand translation and runs. */
 static void test_factorial(void)
 {
     Memory compiled, hand;
@@ -129,6 +136,7 @@ static void test_factorial(void)
     expect_value(word_at(&compiled, 0x34), 9, "final loop variable");
 }
 
+/* Compiles changed versions of the source and checks their results. */
 static void test_variants(void)
 {
     static const struct {
@@ -183,6 +191,7 @@ static void test_variants(void)
         check_execution(&memory, 0x36, 8, 57, "initializer and increment use their own variables");
 }
 
+/* Checks that rejected sources report the right line. */
 static void test_errors(void)
 {
     static const struct {
@@ -277,6 +286,7 @@ static void test_output_bounds(void)
     expect_value(compile(FACT_C, "", 0, ASM_CAP), 1, "null output");
 }
 
+/* Checks source layout variations and tag handling. */
 static void test_text_and_tags(void)
 {
     char source[1024], assembly[ASM_CAP];
@@ -312,6 +322,7 @@ static void test_text_and_tags(void)
     expect_value(compile(FACT_C, 0, assembly, ASM_CAP), 1, "null tag");
 }
 
+/* Runs all compiler tests and returns 1 if any failed. */
 int main(void)
 {
     test_factorial();

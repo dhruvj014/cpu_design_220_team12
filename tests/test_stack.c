@@ -1,6 +1,6 @@
-/* Tests recursive factorial, stack frames, and stack and heap access limits.
+/* test_stack.c - Tests recursive factorial, stack frames, and stack and heap access limits.
    CPU tests load fixed machine words independently of the assembler;
-   a separate check compares rec.inc with the same reference image. */
+   a separate check compares rec.inc with the same reference image. Owner: Mokshit */
 #include <stdio.h>
 #include "assembler.h"
 #include "cpu.h"

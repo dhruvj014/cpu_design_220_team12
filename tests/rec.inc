@@ -1,5 +1,5 @@
-/* Recursive factorial test program that computes 5! using stack frames.
-   Its 28 instructions occupy 56 bytes and require the test's 64-byte code region. */
+/* rec.inc - Recursive factorial test program that computes 5! using stack frames.
+   Its 28 instructions occupy 56 bytes and require the test's 64-byte code region. Owner: Mokshit */
 "        .org 0x00\n"
 "        LDI  R1, 5\n"
 "        ADDI R7, R7, -2      ; reserve space before storing the argument\n"

@@ -3,7 +3,7 @@
 #define LAYOUT_H
 #include "isa.h"
 #define NO_ADDR 0xFFFF
-/* Ranges are [start, end). Rules: SPEC section 3. */
+/* Ranges are [start, end). Rules: see layout_valid in cpu.c. */
 typedef struct {
     u16 code_start, code_end;
     u16 data_start, data_end;
