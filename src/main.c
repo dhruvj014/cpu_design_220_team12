@@ -1,4 +1,4 @@
-/* Command line, run loop and program images of the SJ16 simulator.
+/* main.c - Command line, run loop and program images of the SJ16 simulator. Owner: Dhruv
 
    ./cpu pow        assemble pow.inc and run it with a full trace
    ./cpu fact       print C source, compile it, print the assembly, assemble and run it
