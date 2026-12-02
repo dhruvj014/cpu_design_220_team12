@@ -1,4 +1,4 @@
-/* test_core.c - Unit tests for util, memory (and later alu, cpu). Owner: Dhruv. */
+/* test_core.c - Unit tests for util, memory, alu and cpu. Owner: Dhruv. */
 #include <stdio.h>
 #include "util.h"
 #include "memory.h"

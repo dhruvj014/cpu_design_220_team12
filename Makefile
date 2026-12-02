@@ -1,4 +1,4 @@
-# Build, test and trace targets for the SJ16 simulator.
+# Makefile - Build, test and trace targets for the SJ16 simulator. Owner: Dhruv
 # Usage: make | make test | make symbols | make traces | make clean
 
 CC      = gcc
@@ -8,8 +8,8 @@ CFLAGS  = -std=c99 -Wall -Wextra -pedantic -fno-builtin -Iinclude -Iprograms
 SRCS    = $(wildcard src/*.c)
 OBJS    = $(SRCS:.c=.o)
 
-# Files the unit tests link with (the core plus util; only files that exist yet)
-CORE    = $(wildcard src/util.c src/memory.c src/alu.c src/cpu.c)
+# Files the unit tests link with: util and the CPU core
+CORE    = src/util.c src/memory.c src/alu.c src/cpu.c
 
 all: cpu
 

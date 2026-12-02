@@ -10,7 +10,7 @@ All code is C. The only library functions used are printing functions from `<std
 
 ## Requirements
 
-`gcc` (or `clang`) and `make`. Tested on: WSL Ubuntu (GCC 15). *(Add macOS here only after it has been run.)*
+`gcc` (or `clang`) and `make`. Tested on: Windows with WSL Ubuntu (GCC 15).
 
 ## Build
 
@@ -43,8 +43,10 @@ Each run ends with `RESULT: <value>   STEPS: <count>`.
 ## Test
 
 ```
-make test       # unit tests
+make test       # unit tests (core, assembler, disassembler, compiler, stack)
 make symbols    # lists the library functions the program calls (printing only)
+make traces     # rewrites output/pow_trace.txt and output/fact_trace.txt
+make clean      # removes build files
 ```
 
 ## Folder layout
